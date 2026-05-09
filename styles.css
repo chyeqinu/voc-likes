@@ -1,0 +1,348 @@
+/* VOC点赞助手 - 悬浮面板样式 */
+
+#voc-likes-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#voc-likes-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 28px rgba(102, 126, 234, 0.5);
+}
+
+#voc-likes-fab.active {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+#voc-likes-panel {
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  width: 300px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+  z-index: 2147483647;
+  display: none;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#voc-likes-panel.open {
+  display: block;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.voc-panel-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.voc-panel-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.voc-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.voc-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+}
+
+.voc-status-dot.running {
+  background: #4ade80;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.voc-panel-body {
+  padding: 20px;
+}
+
+.voc-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.voc-info-row:last-child {
+  border-bottom: none;
+}
+
+.voc-label {
+  color: #666;
+  font-size: 13px;
+}
+
+.voc-value {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.voc-value.highlight {
+  color: #667eea;
+  font-size: 20px;
+}
+
+.voc-slider-row {
+  margin: 16px 0;
+}
+
+.voc-slider-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.voc-slider-label span:first-child {
+  color: #666;
+  font-size: 13px;
+}
+
+.voc-interval-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.voc-interval-input-wrap span {
+  color: #667eea;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.voc-interval-input {
+  width: 70px;
+  padding: 4px 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #667eea;
+  text-align: center;
+  outline: none;
+}
+
+.voc-interval-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.voc-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e5e7eb;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.voc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.voc-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+}
+
+.voc-btn-start {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.voc-btn-start:hover {
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+}
+
+.voc-btn-stop {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+.voc-btn-stop:hover {
+  box-shadow: 0 4px 16px rgba(245, 87, 108, 0.4);
+}
+
+.voc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.voc-no-id {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+  font-size: 13px;
+}
+
+.voc-error {
+  color: #f5576c;
+  font-size: 12px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* 分隔线 */
+.voc-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 16px 0;
+}
+
+/* 代理设置按钮 */
+.voc-btn-proxy {
+  background: #f3f4f6;
+  color: #666;
+  border: 1px solid #e5e7eb;
+}
+
+.voc-btn-proxy:hover {
+  background: #e5e7eb;
+}
+
+.voc-btn-proxy-active {
+  background: #fef3c7;
+  color: #d97706;
+  border: 1px solid #fcd34d;
+}
+
+.voc-btn-proxy-disconnect {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.voc-btn-proxy-disconnect:hover {
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+}
+
+/* 代理设置区域 */
+.voc-proxy-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.voc-proxy-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.voc-proxy-row label {
+  width: 50px;
+  color: #666;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.voc-proxy-row input,
+.voc-proxy-row select {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+}
+
+.voc-proxy-row input:focus,
+.voc-proxy-row select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.voc-proxy-row input::placeholder {
+  color: #9ca3af;
+}
+
+/* 代理状态 */
+.voc-proxy-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.voc-proxy-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d1d5db;
+}
+
+.voc-proxy-indicator.connected {
+  background: #10b981;
+  animation: pulse 1.5s infinite;
+}
+
+.voc-proxy-status-text {
+  font-size: 12px;
+  color: #666;
+}

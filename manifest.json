@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "VOC点赞助手",
+  "version": "1.1.0",
+  "description": "自动识别作品ID，支持自定义速度点赞和代理设置",
+  "permissions": [
+    "activeTab",
+    "notifications",
+    "proxy",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.voc.com.cn/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ]
+}
